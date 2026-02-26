@@ -12,7 +12,12 @@ public class Main {
         List<Integer> list1 = Arrays.asList(1, 2, 3, 4, 5);
         List<Integer> list2 = Arrays.asList(3, 4, 5, 6, 7);
         comparisonLists(list1, list2);
+        System.out.println("Task 4");
+        findCharDublicate("programming");
 
+        System.out.println("Task 5");
+        List<Integer> list3 = Arrays.asList(1, 2, 2, 2, 2, 5, 5, 5, 5, 6, 6);
+        findTopThree(list3);
     }
 
     public static List<String> remoteDublicate(List<String> list){
@@ -50,14 +55,14 @@ public class Main {
         long start = System.currentTimeMillis();
 
         for (int i = 0; i < randomNum; i++){
-            arraylist.get((int) (Math.random() * (num - 1)));
+            arraylist.get((int) (Math.random() * num));
         }
         long end = System.currentTimeMillis();
         System.out.println("Время ArrayList: " + (end - start) + " милисекунд");
 
         start = System.currentTimeMillis();
         for (int i = 0; i < randomNum; i++){
-            linkedlist.get((int) (Math.random() * (num - 1)));
+            linkedlist.get((int) (Math.random() * num));
         }
         end = System.currentTimeMillis();
         System.out.println("Время LinkedList: " + (end - start) + " милисекунд");
@@ -67,34 +72,148 @@ public class Main {
     }
 
     public static void comparisonLists(List<Integer> list1, List<Integer> list2){
-        List<Integer> result = new ArrayList<>();
+        Set<Integer> set1 = new HashSet<>(list1);
+        Set<Integer> result = new HashSet<>();
 
-        for (int i = 0; i < list1.size(); i++){
-            Integer element = list1.get(i);
+        for(Integer num : list2){
+            if(set1.contains(num)){
+                result.add(num);
+            }
+        }
 
-            boolean foundInList2 = false;
-            for (int j = 0; j < list2.size(); j++) {
-                if (element.equals(list2.get(j))) {
-                    foundInList2 = true;
+        System.out.println(result);
+    }
+
+    public static void findCharDublicate(String word){
+        String lower = word.toLowerCase();
+
+        Set<Character> set = new HashSet<>();
+
+        Character firstDublicate = null;
+        for(int i = 0; i < lower.length(); i++){
+            char currentChar = lower.charAt(i);
+
+            if (set.contains(currentChar)){
+                firstDublicate = currentChar;
+                break;
+            }
+
+            set.add(currentChar);
+        }
+
+        if(firstDublicate == null){
+            System.out.println("Все символы уникальны");
+        } else{
+            int firstPosition = -1;
+            for(int i = 0; i < lower.length(); i++){
+                if(lower.charAt(i) == firstDublicate){
+                    firstPosition = i;
+                    break;
+                }
+            }
+            System.out.println("Первый повторяющийся символ: " + firstDublicate + " с индексом: " + firstPosition );
+        }
+    }
+
+    public static void findTopThree(List<Integer> list) {
+        ArrayList<Integer> numbers = new ArrayList<>();
+
+        for (int i = 0; i < list.size(); i++) {
+            int num = list.get(i);
+
+            boolean found = false;
+            for (int j = 0; j < numbers.size(); j++) {
+                if (numbers.get(j) == num) {
+                    found = true;
                     break;
                 }
             }
 
-            if (foundInList2) {
-                boolean alreadyInResult = false;
-                for (int k = 0; k < result.size(); k++) {
-                    if (result.get(k).equals(element)) {
-                        alreadyInResult = true;
-                        break;
-                    }
-                }
-
-                if (!alreadyInResult) {
-                    result.add(element);
-                }
+            if (!found) {
+                numbers.add(num);
             }
         }
-        System.out.println(result);
+
+        ArrayList<Integer> howMany = new ArrayList<>();
+
+        for (int i = 0; i < numbers.size(); i++) {
+            int number = numbers.get(i);
+            int count = 0;
+
+            for (int j = 0; j < list.size(); j++) {
+                if (list.get(j) == number) {
+                    count++;
+                }
+            }
+
+            howMany.add(count);
+        }
+
+        ArrayList<Integer> nums = new ArrayList<>();
+        ArrayList<Integer> counts = new ArrayList<>();
+
+        for (int i = 0; i < numbers.size(); i++) {
+            nums.add(numbers.get(i));
+            counts.add(howMany.get(i));
+        }
+
+        int maxCount = -1;
+        int maxNumber = -1;
+        int maxIndex = -1;
+
+        for (int i = 0; i < counts.size(); i++) {
+            if (counts.get(i) > maxCount) {
+                maxCount = counts.get(i);
+                maxNumber = nums.get(i);
+                maxIndex = i;
+            }
+        }
+
+        System.out.println(list.toString());
+        if (maxIndex != -1) {
+            System.out.print(maxNumber +
+                    " (" + maxCount + " раз ), ");
+
+            nums.remove(maxIndex);
+            counts.remove(maxIndex);
+        }
+
+        maxCount = -1;
+        maxNumber = -1;
+        maxIndex = -1;
+
+        for (int i = 0; i < counts.size(); i++) {
+            if (counts.get(i) > maxCount) {
+                maxCount = counts.get(i);
+                maxNumber = nums.get(i);
+                maxIndex = i;
+            }
+        }
+
+        if (maxIndex != -1) {
+            System.out.print(maxNumber +
+                    " (" + maxCount + " раз ), ");
+
+            nums.remove(maxIndex);
+            counts.remove(maxIndex);
+        }
+
+        maxCount = -1;
+        maxNumber = -1;
+        maxIndex = -1;
+
+        for (int i = 0; i < counts.size(); i++) {
+            if (counts.get(i) > maxCount) {
+                maxCount = counts.get(i);
+                maxNumber = nums.get(i);
+                maxIndex = i;
+            }
+        }
+
+        if (maxIndex != -1) {
+            System.out.print(maxNumber +
+                    " (" + maxCount + " раз)");
+        }
     }
 }
 
